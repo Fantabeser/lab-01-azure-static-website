@@ -11,8 +11,8 @@ A public "Quote of the Day" website hosted on Azure Blob Storage, with no virtua
 | **Live site** | [stlab01fanta.z13.web.core.windows.net](https://stlab01fanta.z13.web.core.windows.net/) |
 | **Author** | Fanta Amouzougan |
 
-### 🎥 Watch me build this
-👉 `https://www.loom.com/share/182fdce90de5498781c33b07db52ae44`
+### 🎥 Watch me build this lab!
+👉 [Watch the video walkthrough on Loom](https://www.loom.com/share/182fdce90de5498781c33b07db52ae44)
 
 ---
 
@@ -34,33 +34,9 @@ Instead of the lab's default "Hello from the Cloud" page, I built an interactive
 
 ## 🏗️ Architecture
 
-### Request flow
-
-```mermaid
-flowchart LR
-    U["👤 Visitor<br/>(Web Browser)"] -->|"HTTPS request"| E["🌐 Primary Endpoint<br/>stlab01fanta.z13.web.core.windows.net"]
-    E --> W["📦 $web container"]
-    W -->|"default document"| I["index.html<br/>(HTML + CSS + JS)"]
-    W -.->|"file not found"| N["404.html"]
-    I -->|"200 OK"| U
-```
+![Architecture diagram](architecture.svg)
 
 > **Key insight:** There is no compute layer. No VM and no App Service sit between the visitor and the files. Azure serves the blob directly, and the visitor's browser runs the JavaScript. That is what makes this "serverless."
-
-### Resource hierarchy
-
-```mermaid
-flowchart TB
-    subgraph SUB["Azure Subscription"]
-        subgraph RG["Resource Group: rg-lab01-fanta (East US)"]
-            subgraph SA["Storage Account: stlab01fanta<br/>Standard · LRS · Static website ON"]
-                W["$web container<br/>(public read)"]
-                O["Other containers<br/>(private)"]
-            end
-        end
-    end
-    D["💻 Me (Azure Portal upload)"] --> W
-```
 
 The trust boundary sits at the endpoint: everything inside `$web` is readable by anyone on the internet. Enabling static website hosting does not change access on any other container in the account.
 
@@ -71,6 +47,7 @@ lab-01-azure-static-website/
 │
 ├── index.html     # Quote of the Day site (HTML + CSS + JS)
 ├── 404.html       # Custom error page
+├── architecture.svg
 └── README.md
 ```
 
