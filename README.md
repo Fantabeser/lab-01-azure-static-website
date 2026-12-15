@@ -8,7 +8,6 @@ A public "Quote of the Day" website hosted on Azure Blob Storage, with no virtua
 | **Cloud** | Microsoft Azure |
 | **Services** | Storage Account (Blob), Resource Group |
 | **Site** | HTML / CSS / JavaScript |
-| **Live site** | [stlab01fanta.z13.web.core.windows.net](https://stlab01fanta.z13.web.core.windows.net/) |
 | **Author** | Fanta Amouzougan |
 
 ### 🎥 Watch me build this lab!
